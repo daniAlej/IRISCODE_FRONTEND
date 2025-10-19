@@ -1,0 +1,74 @@
+<template>
+  <div class="variableCodeBlockContainer">
+    <div class="variableCodeBlockType">
+      <label for="">Tipo</label>
+      <input type="text" v-model="input1">
+    </div>
+    <div class="variableCodeBlockName">
+      <label for="">Nombre</label>
+      <input type="text" v-model="input2">
+    </div>
+    <div class="variableCodeBlockValue">
+      <label for="">Valor</label>
+      <input type="text" v-model="input3">
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+
+export interface TVariableCodeBlockProps {
+  type: TVariableCodeBlock
+}
+//Props
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const props = withDefaults(defineProps<TVariableCodeBlockProps>(), {
+
+});
+
+
+//Data
+const input1 = ref('');
+const input2 = ref('');
+const input3 = ref('');
+
+//Methods
+
+//Emits
+
+
+// const emit = defineEmits(['codeBlockOk'])
+
+</script>
+
+<script lang="ts">
+
+import { TVariableCodeBlock } from 'src/types/CustomTypes';
+import { defineComponent, ref } from 'vue'
+
+export default defineComponent({
+  name: 'CreateVariableCodeBlockComponent'
+})
+</script>
+
+<style>
+.variableCodeBlockContainer {
+  display: flex;
+
+}
+
+.variableCodeBlockType {
+  display: flex;
+  flex-direction: column;
+}
+
+.variableCodeBlockName {
+  display: flex;
+  flex-direction: column;
+}
+
+.variableCodeBlockValue {
+  display: flex;
+  flex-direction: column;
+}
+</style>

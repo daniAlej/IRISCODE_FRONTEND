@@ -1,0 +1,196 @@
+<template>
+  <!-- <div>
+    {{ value }}
+    <button @click="increment">Incrementar 1</button>
+    <div v-if="value < maxValue">
+      <CodeBlockTemp :value="value + 1" :maxValue="maxValue" />
+    </div>
+  </div> -->
+  <div class="blockItem" v-if="codeBlockType">
+    <div class="blockContainer" tabindex="0" :class="{ blockActive: activeCodeBlock }">
+      <div class="blockTitle">
+        <p>Etiqueta {{ codeBlockId }}: {{ $t(codeBlockLabel) }}</p>
+        <button style="height: 2em;" @click="codeBlockChilds?.pop()">Delete</button>
+      </div>
+      <div class="blockHeader">
+        <button>Run</button>
+      </div>
+      <div class="blockBody">
+        <div class="parametroContainer" v-if="codeBlockParams">
+          <div class="parametro">
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.OUTPUT">Variable</label>
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.INPUT">Variable</label>
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.DECLARE">Variable</label>
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.IF">Variable1</label>
+            <!-- <label for="" v-if="codeBlockType=='CASE'">Etiqueta</label> -->
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.WHILE">Variable</label>
+            <!-- <label for="" v-if="codeBlockType == 'DOWHILE'">Variable</label> -->
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.FOR">Variable</label>
+            <input type="text" style="margin-right: 10px;" v-model="codeBlockParams[0].value">
+          </div>
+          <div class="parametro"
+            v-if="codeBlockType == ECodeBlockTypes.IF || codeBlockType == ECodeBlockTypes.DECLARE || codeBlockType == ECodeBlockTypes.WHILE || codeBlockType == ECodeBlockTypes.FOR">
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.DECLARE">Valor</label>
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.IF">Condición</label>
+            <!-- <label for="" v-if="codeBlockType=='CASE'">Etiqueta</label> -->
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.WHILE">Condición</label>
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.FOR">Valor Inicial</label>
+            <input type="text" style="margin-right: 10px;" v-model="codeBlockParams[1].value">
+          </div>
+          <div class="parametro"
+            v-if="codeBlockType == ECodeBlockTypes.IF || codeBlockType == ECodeBlockTypes.WHILE || codeBlockType == ECodeBlockTypes.FOR">
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.IF">Valor2</label>
+            <!-- <label for="" v-if="codeBlockType=='CASE'">Etiqueta</label> -->
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.WHILE">Valor2</label>
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.FOR">Condición</label>
+            <input type="text" style="margin-right: 10px;" v-model="codeBlockParams[2].value">
+          </div>
+          <div class="parametro" v-if="codeBlockType == ECodeBlockTypes.FOR">
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.FOR">Valor2</label>
+            <input type="text" style="margin-right: 10px;" v-model="codeBlockParams[3].value">
+          </div>
+          <div class="parametro" v-if="codeBlockType == ECodeBlockTypes.FOR">
+            <label for="" v-if="codeBlockType == ECodeBlockTypes.FOR">Incremento</label>
+            <input type="text" style="margin-right: 10px;" v-model="codeBlockParams[4].value">
+          </div>
+        </div>
+      </div>
+      <div class="blockFooter">
+        <div class="salidaContainer">
+          <div class="salida">
+            <label for="">Salida</label>
+            <input type="text" style="margin-right: 10px;">
+          </div>
+        </div>
+      </div>
+      <div class="blockChildrenContainer" v-if="codeBlockChilds && codeBlockChilds.length > 0">
+        <CodeBlockTemp v-for="bloqueItem in codeBlockChilds" :key="bloqueItem.codeBlockId"
+          :codeBlockChilds="bloqueItem.codeBlockChilds" :codeBlockType="bloqueItem.codeBlockType"
+          :activeCodeBlock="bloqueItem.activeCodeBlock" :codeBlockId="bloqueItem.codeBlockId"
+          :codeBlockLabel="bloqueItem.codeBlockLabel" :codeBlockParams="bloqueItem.codeBlockParams" />
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+
+import { TCodeBlock, ECodeBlockTypes } from './../types/CustomTypes'
+
+//Hacer un emit recursivo hacia todos los padres que identifique el eliminar y en el padre realizar el cambio del json
+//posiblemente tambien en el padre del mismo nodo que pide delete
+
+// Definimos las propiedades del componente
+const props=withDefaults(defineProps<TCodeBlock>(), {
+  codeBlockType: ECodeBlockTypes.NONE
+});
+
+
+// const increment = () => {
+//   console.log('Incrementando...')
+// }
+</script>
+
+<!-- Se incluye la exportación del componente -->
+<script lang="ts">
+import { defineComponent } from 'vue'
+
+export default defineComponent({
+  name: 'CodeBlockTemp'
+})
+</script>
+
+
+
+<style>
+/* .blockContainer {
+    border: 1px solid black;
+} */
+.blockHeader {
+  display: flex;
+  /* flex-direction: row-reverse; */
+}
+
+.blockBody {
+  display: flex;
+
+}
+
+.blockFooter {
+  display: flex;
+}
+
+/* .blockContainer:after {
+    content: "";
+    position: absolute;
+    top: 0%;
+    left: 5%;
+    margin-left: -15px;
+    border: 15px solid transparent;
+    border-top-color: #948d8d;
+} */
+
+.blockContainer {
+  position: relative;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  border: 1px solid black;
+  margin-bottom: 1px;
+}
+
+.blockContainer:before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 5%;
+  margin-left: -15px;
+  border: 15px solid transparent;
+  border-top-color: #948d8d;
+  z-index: 100;
+}
+
+.parametroContainer {
+  display: flex;
+  flex-direction: row;
+}
+
+.parametro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.salidaContainer {
+  display: flex;
+  flex-direction: row;
+}
+
+.salida {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.blockActive {
+  background-color: green;
+}
+
+.blockTitle {
+  display: flex;
+  justify-content: space-between;
+}
+
+.blockChildrenContainer {
+  margin-top: 5px;
+  border: 1px solid black;
+  padding: 20px;
+}
+
+.blockItem {
+  width: 100%;
+  /* padding: 10px; */
+}
+</style>

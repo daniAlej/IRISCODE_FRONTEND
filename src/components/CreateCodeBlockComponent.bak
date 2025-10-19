@@ -1,0 +1,99 @@
+<template>
+  <div class="createBlockContainer">
+    <q-card>
+      <q-card-section>
+        <div class="text-h6">{{ inputCodeBlock.codeBlockLabel }}</div>
+      </q-card-section>
+      <q-card-section class="q-pt-none">
+        <div class="q-pa-md">
+          <div class="row">
+            <!-- Crear un componente que permita mediante selects o inputs el valor del parametro -->
+            <div class="col" v-for="codeBlockParam in inputCodeBlock.codeBlockParams" :key="codeBlockParam.id">
+              <div class="parametro">
+                <label for="">{{ codeBlockParam.label }}</label>
+                <input type="text" style="margin-right: 10px;" v-model="codeBlockParam.value">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </q-card-section>
+      <q-card-actions align="right" class="bg-white text-teal">
+        <q-btn color="secondary" label="OK" @click="confirmBlockCreation" />
+      </q-card-actions>
+    </q-card>
+
+  </div>
+</template>
+
+<script setup lang="ts">
+
+export interface TCreateCodeBlockProps {
+  type: ECodeBlockTypes,
+  inputCodeBlock: TCodeBlock
+}
+//Props
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const props = withDefaults(defineProps<TCreateCodeBlockProps>(), {
+
+});
+
+
+
+//Data
+const input1 = ref<string>('')
+const input2 = ref<string>('')
+const input3 = ref<string>('')
+
+//Methods
+
+const confirmBlockCreation = () => {
+  console.log('confirmBlockCreation')
+  //emit('codeBlockOk')
+  //emit('codeBlockOk', 'bloque creado111')
+  let newIf = new DeclareCodeBlock(
+    {
+      codeBlockId: 7771,
+      parentCodeBlockType: ECodeBlockTypes.ROOT,
+      declareCodeBlockParams: {
+        variableName:
+          { id: 3, label: 'var name', value: input1.value, paramDirection: 'input' }, //definir el value esperado por el tipo de variable
+        variableType:
+          { id: 4, label: 'operator', value: input2.value, paramDirection: 'input' },
+        variableInitValue:
+          { id: 4, label: 'evaluate', value: input3.value, paramDirection: 'input' }
+      }
+    }
+  )
+  emit('codeBlockCreated', newIf)
+  //emit('codeBlockCreated', {} as TCodeBlock)
+}
+
+//Emits
+const emit = defineEmits<{
+  (e: 'codeBlockOk', codeBlockString: string): void
+  (e: 'codeBlockCreated', codeBlockData: TCodeBlock): void
+  //(e: 'codeBlockCancel', codeBlock: string): void
+}>()
+
+// const emit = defineEmits(['codeBlockOk'])
+
+</script>
+
+<script lang="ts">
+import { DeclareCodeBlock, IfCodeBlock } from 'src/constants/CodeBlockDefinitions';
+import { ECodeBlockTypes, TCodeBlock, EVariablesTypes } from 'src/types/CustomTypes';
+import { defineComponent, ref } from 'vue'
+import InputOrVariableCodeBlockComponent from './InputOrVariableCodeBlockComponent.vue';
+
+export default defineComponent({
+  name: 'CreateCodeBlockComponent'
+})
+</script>
+
+<style>
+.createBlockContainer {
+  display: block;
+
+}
+</style>
